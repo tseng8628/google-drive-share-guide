@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google 雲端硬碟共用完全指南</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .step-card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- 導覽列 -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i data-lucide="cloud" class="h-8 w-8 text-blue-600"></i>
+                    <span class="font-bold text-xl text-gray-900">雲端共用教室</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#basics" class="text-gray-600 hover:text-blue-600 font-medium">基本觀念</a>
+                    <a href="#how-to" class="text-gray-600 hover:text-blue-600 font-medium">操作步驟</a>
+                    <a href="#permissions" class="text-gray-600 hover:text-blue-600 font-medium">權限設定</a>
+                    <a href="#tips" class="text-gray-600 hover:text-blue-600 font-medium">進階技巧</a>
+                    <a href="#quiz" class="text-gray-600 hover:text-blue-600 font-medium">小測驗</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄區塊 (Hero Section) -->
+    <div class="bg-gradient-to-br from-blue-600 to-indigo-800 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-6">
+                Google 雲端硬碟共用完全指南
+            </h1>
+            <p class="text-lg md:text-xl text-blue-100 max-w-3xl mx-auto mb-10">
+                不再為了傳檔案而煩惱！學會正確的雲端共用設定，讓團隊協作、檔案分享變得安全又有效率。
+            </p>
+            <a href="#how-to" class="inline-flex items-center bg-white text-blue-700 font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-50 transition duration-300">
+                開始學習 <i data-lucide="arrow-down" class="ml-2 h-5 w-5"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- 核心觀念區塊 -->
+    <section id="basics" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">共用的兩種核心方式</h2>
+                <div class="h-1 w-20 bg-blue-500 mx-auto mt-4 rounded"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 方式一 -->
+                <div class="bg-blue-50 rounded-2xl p-8 border border-blue-100 step-card">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="users" class="h-8 w-8 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">1. 指定對象共用 (最安全)</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        直接輸入對方的 Google 電子郵件地址。只有被您加入名單的人，登入其帳號後才能看到或編輯檔案。
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li class="flex items-center"><i data-lucide="check-circle-2" class="h-4 w-4 text-green-500 mr-2"></i> 適合機密文件、私人照片</li>
+                        <li class="flex items-center"><i data-lucide="check-circle-2" class="h-4 w-4 text-green-500 mr-2"></i> 可隨時移除特定人員的權限</li>
+                    </ul>
+                </div>
+
+                <!-- 方式二 -->
+                <div class="bg-indigo-50 rounded-2xl p-8 border border-indigo-100 step-card">
+                    <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="link" class="h-8 w-8 text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">2. 取得連結共用 (最方便)</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        產生一組專屬網址，並設定為「知道連結的任何人」皆可存取。只要把網址傳給別人，對方點開就能看。
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li class="flex items-center"><i data-lucide="check-circle-2" class="h-4 w-4 text-green-500 mr-2"></i> 適合公開活動簡章、公播影片</li>
+                        <li class="flex items-center"><i data-lucide="check-circle-2" class="h-4 w-4 text-green-500 mr-2"></i> 對方不需要有 Google 帳號也能看</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 操作步驟區塊 -->
+    <section id="how-to" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">如何設定共用？(四步搞定)</h2>
+                <div class="h-1 w-20 bg-blue-500 mx-auto mt-4 rounded"></div>
+            </div>
+
+            <div class="space-y-8">
+                <!-- 步驟 1 -->
+                <div class="bg-white rounded-xl shadow-md p-6 flex flex-col md:flex-row items-center">
+                    <div class="flex-shrink-0 bg-blue-600 text-white font-bold text-2xl h-12 w-12 rounded-full flex items-center justify-center md:mr-6 mb-4 md:mb-0">
+                        1
+                    </div>
+                    <div class="flex-grow text-center md:text-left">
+                        <h4 class="text-xl font-bold text-gray-900">對檔案按右鍵，選擇「共用」</h4>
+                        <p class="text-gray-600 mt-2">在 Google 雲端硬碟中找到您要分享的檔案或資料夾，點擊滑鼠右鍵，然後點選帶有人頭圖示的「共用」按鈕。</p>
+                    </div>
+                </div>
+
+                <!-- 步驟 2 -->
+                <div class="bg-white rounded-xl shadow-md p-6 flex flex-col md:flex-row items-center">
+                    <div class="flex-shrink-0 bg-blue-600 text-white font-bold text-2xl h-12 w-12 rounded-full flex items-center justify-center md:mr-6 mb-4 md:mb-0">
+                        2
+                    </div>
+                    <div class="flex-grow text-center md:text-left">
+                        <h4 class="text-xl font-bold text-gray-900">選擇共用方式 (加入使用者 或 更改連結存取權)</h4>
+                        <p class="text-gray-600 mt-2">在跳出的視窗中，您可以在上方輸入對方的 Gmail，或者在下方「一般存取權」將「限制」改為「知道連結的任何人」。</p>
+                    </div>
+                </div>
+
+                <!-- 步驟 3 -->
+                <div class="bg-white rounded-xl shadow-md p-6 flex flex-col md:flex-row items-center">
+                    <div class="flex-shrink-0 bg-blue-600 text-white font-bold text-2xl h-12 w-12 rounded-full flex items-center justify-center md:mr-6 mb-4 md:mb-0">
+                        3
+                    </div>
+                    <div class="flex-grow text-center md:text-left">
+                        <h4 class="text-xl font-bold text-gray-900">設定權限級別</h4>
+                        <p class="text-gray-600 mt-2">這是最重要的一步！在右側的下拉選單中，決定對方是只能看 (檢視者)、可以留言 (加註者)，還是可以修改 (編輯者)。</p>
+                    </div>
+                </div>
+
+                <!-- 步驟 4 -->
+                <div class="bg-white rounded-xl shadow-md p-6 flex flex-col md:flex-row items-center">
+                    <div class="flex-shrink-0 bg-blue-600 text-white font-bold text-2xl h-12 w-12 rounded-full flex items-center justify-center md:mr-6 mb-4 md:mb-0">
+                        4
+                    </div>
+                    <div class="flex-grow text-center md:text-left">
+                        <h4 class="text-xl font-bold text-gray-900">點擊「複製連結」並傳送</h4>
+                        <p class="text-gray-600 mt-2">設定完成後，點擊左下角的「複製連結」，然後按「完成」。接著就可以把連結貼到 Line、Messenger 或 Email 給對方囉！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 權限說明區塊 -->
+    <section id="permissions" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">三種權限，差別在哪？</h2>
+                <div class="h-1 w-20 bg-blue-500 mx-auto mt-4 rounded"></div>
+                <p class="mt-4 text-gray-600">正確設定權限，保護您的檔案不被亂改</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 檢視者 -->
+                <div class="border border-gray-200 rounded-xl p-6 text-center hover:shadow-lg transition duration-300">
+                    <i data-lucide="eye" class="h-12 w-12 text-gray-400 mx-auto mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">檢視者</h3>
+                    <div class="bg-gray-100 text-gray-600 text-sm font-semibold py-1 px-3 rounded-full inline-block mb-4">只能看，不能動</div>
+                    <p class="text-gray-600 text-left text-sm">
+                        對方只能打開檔案觀看內容。無法修改文字、無法刪除檔案、也無法留下評論。適合最終定稿的報告或公告。
+                    </p>
+                </div>
+
+                <!-- 加註者 -->
+                <div class="border border-gray-200 rounded-xl p-6 text-center hover:shadow-lg transition duration-300">
+                    <i data-lucide="message-square" class="h-12 w-12 text-yellow-500 mx-auto mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">加註者</h3>
+                    <div class="bg-yellow-100 text-yellow-700 text-sm font-semibold py-1 px-3 rounded-full inline-block mb-4">能看能留言，不能改</div>
+                    <p class="text-gray-600 text-left text-sm">
+                        除了觀看，對方還可以使用「註解」功能在特定段落留下意見，或是提出建議編輯。但原文不會被直接更改。適合請主管或客戶審閱草稿時使用。
+                    </p>
+                </div>
+
+                <!-- 編輯者 -->
+                <div class="border border-gray-200 rounded-xl p-6 text-center hover:shadow-lg transition duration-300">
+                    <i data-lucide="edit-3" class="h-12 w-12 text-blue-500 mx-auto mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">編輯者</h3>
+                    <div class="bg-blue-100 text-blue-700 text-sm font-semibold py-1 px-3 rounded-full inline-block mb-4">擁有最高修改權限</div>
+                    <p class="text-gray-600 text-left text-sm">
+                        對方可以任意修改內容、新增檔案(若共用資料夾)、甚至刪除檔案。也可以把檔案再分享給其他人。適合團隊內部共同協作專案。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 進階技巧區塊 -->
+    <section id="tips" class="py-16 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold">進階與防護小技巧</h2>
+                <div class="h-1 w-20 bg-blue-400 mx-auto mt-4 rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <div class="flex items-center mb-4">
+                        <i data-lucide="download-cloud" class="h-6 w-6 text-blue-400 mr-3"></i>
+                        <h3 class="text-lg font-bold">防止他人下載、列印或複製</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm">
+                        在共用設定視窗的右上角有一個「齒輪」圖示（設定）。點進去後，取消勾選「顯示供檢視者和加註者下載、列印和複製的選項」。這樣別人就只能在線上看，無法把檔案存走。
+                    </p>
+                </div>
+
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <div class="flex items-center mb-4">
+                        <i data-lucide="clock" class="h-6 w-6 text-blue-400 mr-3"></i>
+                        <h3 class="text-lg font-bold">設定到期日 (需 Workspace 帳號)</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm">
+                        如果您使用的是公司或學校的 Google 帳號，當您將某人加入為「檢視者」或「加註者」後，點擊他們名字旁邊的權限選單，可以選擇「新增到期日」。時間一到，對方就自動失去權限。
+                    </p>
+                </div>
+                
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <i data-lucide="folder-tree" class="h-6 w-6 text-blue-400 mr-3"></i>
+                        <h3 class="text-lg font-bold">「資料夾」共用的繼承規則</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm">
+                        當您共用一個「資料夾」時，裡面所有的檔案（包含未來新增的檔案）都會自動繼承這個資料夾的共用權限。如果只想分享單一檔案，請不要共用整個資料夾！
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 小測驗區塊 -->
+    <section id="quiz" class="py-16 bg-blue-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">隨堂小測驗</h2>
+                <div class="h-1 w-20 bg-blue-500 mx-auto mt-4 rounded"></div>
+                <p class="mt-4 text-gray-600">看看你是否已經掌握了雲端共用的訣竅！（共 5 題）</p>
+            </div>
+            
+            <div id="quiz-container" class="space-y-6">
+                <!-- JS 將會在這裡生成題目 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="bg-gray-100 py-8 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500 text-sm">
+            <p>本網站為示範教學用，內容參考 Google Workspace 官方指南。</p>
+            <p class="mt-2">© 2026 雲端共用教學網站. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 初始化 Icons -->
+    <script>
+        lucide.createIcons();
+
+        // 測驗題庫資料 (包含完整的 5 題)
+        const quizData = [
+            {
+                q: "1. 小明想把分組報告的草稿分享給同組的3位同學，而且不希望其他不相干的人看到。他應該選擇哪一種共用方式最安全？",
+                options: [
+                    "取得連結共用，並設為「知道連結的任何人」",
+                    "指定對象共用，直接輸入這3位同學的 Google 信箱",
+                    "在雲端硬碟裡設定密碼",
+                    "把檔案的權限設為「檢視者」就好"
+                ],
+                ans: 1,
+                exp: "正確！這是最安全的做法，只有名單上的人登入自己的帳號後，才能夠查看檔案。"
+            },
+            {
+                q: "2. 小華想請老師給作文建議，但希望老師「只能留言提醒，不能直接修改原文」。小華應該設定哪種權限？",
+                options: ["檢視者", "加註者", "編輯者", "管理員"],
+                ans: 1,
+                exp: "正確！加註者可以在特定段落留下意見，但不會直接改變原本的文字，非常適合請人審閱時使用。"
+            },
+            {
+                q: "3. 小美分享了班級合照，但她不想讓大家把照片下載下來。她可以怎麼做？",
+                options: [
+                    "把照片的權限設為「編輯者」",
+                    "在設定中取消勾選「顯示供檢視者和加註者下載...的選項」",
+                    "在檔名上標註「請勿下載」",
+                    "把分享方式改為「取得連結共用」"
+                ],
+                ans: 1,
+                exp: "正確！在共用設定右上角的「齒輪」圖示裡，可以關閉這個選項來限制對方下載。"
+            },
+            {
+                q: "4. 如果你不小心讓隔壁班同學成為你報告的「編輯者」，請問這位同學「無法」對你做出哪件事？",
+                options: [
+                    "直接修改報告裡面的文字內容",
+                    "把你的報告檔案直接刪除",
+                    "把這個檔案再分享給其他更多人看",
+                    "偷看你雲端硬碟裡「沒有共用」的私人照片"
+                ],
+                ans: 3,
+                exp: "沒錯！共用權限只針對「你有分享的那個檔案」有效，對方絕對無法看見你雲端硬碟裡其他未開放的私人檔案。"
+            },
+            {
+                q: "5. 老師建立了一個「班級共用資料夾」讓全班都能檢視。當你把自己的作業檔案「拉進」這個資料夾後，會發生什麼事？",
+                options: [
+                    "作業檔案會自動變成全班都能看到的狀態",
+                    "作業檔案還是只有你自己能看到",
+                    "Google 會跳出警告說不能把檔案放進去",
+                    "這個資料夾會突然變成只有你能用"
+                ],
+                ans: 0,
+                exp: "正確！根據「資料夾共用的繼承規則」，放進去的檔案會自動繼承外層資料夾的權限，所以全班都會看到。"
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+
+        if(quizContainer) {
+            quizData.forEach((item, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'bg-white p-6 rounded-xl shadow-sm border border-gray-200';
+                
+                const questionTitle = document.createElement('h3');
+                questionTitle.className = 'text-lg font-bold text-gray-900 mb-4';
+                questionTitle.textContent = item.q;
+                questionDiv.appendChild(questionTitle);
+
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'grid grid-cols-1 gap-3';
+
+                const feedbackDiv = document.createElement('div');
+                feedbackDiv.className = 'mt-4 p-4 rounded-lg hidden text-sm font-medium transition-all duration-300';
+
+                item.options.forEach((opt, optIndex) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'text-left px-4 py-3 rounded-lg border border-gray-300 hover:bg-blue-50 hover:border-blue-400 focus:outline-none transition-colors duration-200';
+                    btn.textContent = opt;
+                    
+                    btn.onclick = () => {
+                        // 鎖定所有按鈕
+                        const allBtns = optionsDiv.querySelectorAll('button');
+                        allBtns.forEach(b => {
+                            b.disabled = true;
+                            b.classList.remove('hover:bg-blue-50', 'hover:border-blue-400');
+                            b.classList.add('opacity-70', 'cursor-not-allowed');
+                        });
+
+                        feedbackDiv.classList.remove('hidden');
+
+                        if (optIndex === item.ans) {
+                            btn.classList.remove('border-gray-300', 'opacity-70');
+                            btn.classList.add('bg-green-100', 'border-green-500', 'text-green-800', 'font-bold', 'opacity-100');
+                            feedbackDiv.classList.add('bg-green-50', 'text-green-800', 'border', 'border-green-200');
+                            feedbackDiv.innerHTML = `<i data-lucide="check-circle" class="inline-block w-5 h-5 mr-1 align-text-bottom"></i> ${item.exp}`;
+                        } else {
+                            btn.classList.remove('border-gray-300', 'opacity-70');
+                            btn.classList.add('bg-red-100', 'border-red-500', 'text-red-800', 'font-bold', 'opacity-100');
+                            
+                            // 標示出正確答案
+                            allBtns[item.ans].classList.remove('border-gray-300', 'opacity-70');
+                            allBtns[item.ans].classList.add('bg-green-50', 'border-green-400', 'text-green-800', 'opacity-100');
+
+                            feedbackDiv.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200');
+                            feedbackDiv.innerHTML = `<i data-lucide="x-circle" class="inline-block w-5 h-5 mr-1 align-text-bottom"></i> 答錯囉！<br><span class="text-gray-700 mt-2 block font-normal">${item.exp}</span>`;
+                        }
+                        lucide.createIcons();
+                    };
+                    optionsDiv.appendChild(btn);
+                });
+
+                questionDiv.appendChild(optionsDiv);
+                questionDiv.appendChild(feedbackDiv);
+                quizContainer.appendChild(questionDiv);
+            });
+        }
+    </script>
+</body>
+</html>
