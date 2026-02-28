@@ -27,17 +27,10 @@ else
     git push origin main
 fi
 
-# 部署至 gh-pages 分支
-echo "發布到 gh-pages 分支..."
-git switch --orphan gh-pages 2>/dev/null || git switch gh-pages
-git add index.html 雲端硬碟共用教學.html
-git commit -m "Deploy to GitHub Pages" || true
-git push origin gh-pages --force
-git switch main
-
-# 設定 GitHub Pages
+# 設定 GitHub Pages (直接使用 main 分支)
 echo "正在設定 GitHub Pages 來源..."
-gh api -X POST /repos/$GITHUB_USER/$REPO_NAME/pages -f source='{"branch":"gh-pages","path":"/"}' --silent 2>/dev/null || true
+gh api -X POST /repos/$GITHUB_USER/$REPO_NAME/pages -f source='{"branch":"main","path":"/"}' --silent 2>/dev/null || true
 
 echo "✅ 部署完成！"
 echo "🌐 您的網站將在幾分鐘後上線：https://$GITHUB_USER.github.io/$REPO_NAME/"
+
